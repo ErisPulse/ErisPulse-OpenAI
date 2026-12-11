@@ -16,3 +16,6 @@ dependencies = [
 
 [project.entry-points]
 "erispulse.module" = { "OpenAI" = "ErisPulse_OpenAI:Main" }
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

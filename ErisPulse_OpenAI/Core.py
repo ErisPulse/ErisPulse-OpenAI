@@ -1,7 +1,5 @@
-import asyncio
 from openai import AsyncOpenAI
-from typing import Dict, Any, Optional, List, Callable, AsyncGenerator
-from ErisPulse import sdk
+from typing import Dict, Optional, List, Callable, AsyncGenerator
 
 class Main:
     def __init__(self, sdk):
@@ -41,7 +39,6 @@ class Main:
     async def chat(self, messages: List[Dict[str, str]], model: Optional[str] = None,
                 stream: bool = False, stream_handler: Optional[Callable] = None, **kwargs) -> str:
         final_model = model or self.model
-        args = {**self.default_args, **kwargs}
 
         try:
             response = await self.client.chat.completions.create(
