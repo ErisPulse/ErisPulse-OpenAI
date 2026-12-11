@@ -18,20 +18,19 @@ jobs:
 
       - name: Install dependencies
         run: |
-          uv venv
           uv pip install ErisPulse pytest pytest-asyncio ruff build
           uv pip install -e .
 
       - name: Ruff
-        run: uv run ruff check .
+        run: uv run --no-sync ruff check .
 
       - name: Offline tests
         run: |
           if [ -d tests ]; then
-            uv run pytest tests -q --import-mode=importlib -p no:cacheprovider
+            uv run --no-sync pytest tests -q --import-mode=importlib -p no:cacheprovider
           else
             echo "tests directory absent; offline tests skipped"
           fi
 
       - name: Build
-        run: uv run python -m build
+        run: uv run --no-sync python -m build
