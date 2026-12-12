@@ -21,6 +21,19 @@ jobs:
           uv pip install ErisPulse pytest pytest-asyncio ruff build
           uv pip install -e .
 
+      - name: Checkout shared CI scripts
+        uses: actions/checkout@v4
+        with:
+          repository: ErisPulse/.github
+          ref: main
+          path: .shared-ci
+          sparse-checkout: .github/scripts
+
+      - name: Min SDK lint / 最低 SDK 声明检查
+        run: |
+          uv run --no-sync python .shared-ci/.github/scripts/check_min_sdk.py .
+          rm -rf .shared-ci
+
       - name: Ruff
         run: uv run --no-sync ruff check .
 

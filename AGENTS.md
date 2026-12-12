@@ -6,7 +6,7 @@
 - 1. 模块经入口点组 `erispulse.module` 注册：`OpenAI = ErisPulse_OpenAI:Main`；注册名即 `sdk.module.get()` 参数
 - 2. OpenAI 兼容接口通用封装：对外服务 `chat`（异步一次性返回）与 `chat_stream`（AsyncGenerator 流式）；已发布的服务签名、参数名与返回语义不得破坏，变更走新参数
 - 3. 模块间调用走 `sdk.module.call` 与服务白名单；API 基址/模型/密钥全部来自框架配置，不硬编码端点与凭据
-- 4. `openai` 为显式运行依赖；框架为软依赖，不声明 ErisPulse 硬依赖，用到新 API 时注明最低版本
+- 4. `openai` 为显式运行依赖；框架为软依赖，不声明 ErisPulse 硬依赖；类属性须声明 `min_sdk_version`，地板按实际使用的 SDK API 推断
 
 ## 代码与测试
 - 5. 公共方法完整 docstring（:param/:return/:raises）与类型标注；注释只写客观事实，不写设计缘由与历史叙事
